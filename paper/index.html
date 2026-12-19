@@ -56,6 +56,15 @@ h2{font-size:1.12rem;line-height:1.45}
 .legend{gap:18px;flex-wrap:wrap}
 .legend span:before{content:"";display:inline-block;width:20px;border-top:3px solid var(--line);vertical-align:middle;margin-right:7px}
 .legend span:nth-child(2):before{border-top:3px dashed var(--bench)}
+.legend span:nth-child(3):before{border-top:3px dotted var(--warn)}
+.comparison{margin:-5px 0 18px;font-size:.88rem;color:var(--muted)}
+.comparison b{font-size:1rem;margin-left:6px}
+#reference{margin-top:8px}
+#focus .graph .between{flex-wrap:wrap}
+#focus .graph .legend{row-gap:6px}
+#focus .graph .switch{margin-left:auto}
+#plot{touch-action:pan-y}
+#plot #tip{max-width:100%;font-size:.8125rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .switch,.filters{background:var(--track);border-radius:8px;padding:3px;gap:3px}
 .filters{flex-wrap:wrap;max-width:100%}
 .filters button{white-space:nowrap}
@@ -131,17 +140,20 @@ main{width:calc(100% - 28px)}.intro{margin:20px 0 14px;gap:7px}h1{font-size:1.35
 <p>ETF 候选组合与各自基准使用相同的投资范围、成交条件和入账日期。全 ETF 池与动态 ETF 池比较最小方差和原低波动策略。收益组、风险组和滚动组在原低波动策略中加入单项因子。</p>
 <p>全池增强和动态池增强各自对比同期最小方差基准。全池的低拥挤度和双因子组合采用固定规则。年度自动挖因子按收益目标逐年筛选，动态池每年从低溢价、低拥挤度、低活跃度中选择一项。两种年度规则只用上年末及以前的数据，没有候选达标时沿用基准，跨年保留仓位和净值。</p>
 <p>红利低波组以中证红利低波动全收益指数（H20269）为原版对照，计入分红再投资，指数不扣交易费。组合以 512890 已公开的半年报或年报持仓为筛选范围，每年 5 月和 11 月末更新。金融股和非金融股分组排名，各取前 40%。“等权”指因子等权，持仓按披露权重在组内分配。金融股仅比较股息与低波趋势，其余股票再考察自由现金流与投入资本回报。</p>
-<p>红利低波组于 2026 年 12 月 19 日登记。首期采用 11 月末的选股结果，登记后首个交易日收盘两边从净值 1 起算，下一交易日开盘开始模拟建仓。组合按复权价格计收益，模拟买入费用为 0.13%，卖出为 0.18%。停牌或封住涨跌停时按成交方向限制交易。</p>
+<p>银行 28% 缓冲版沿用四项等权前 40% 的选股结果。半年度调仓时，若申万一级银行股合计超过 28%，按比例减至 28%，腾出的权重按原比例分配给其余股票。持有期间每天收盘检查，超过 28% 时按实际持仓生成纠偏单，最早下一个交易日开盘成交。未完成的半年度调仓优先。预留的 2 个百分点用于降低超过 30% 的可能，跳空或无法成交时仍可能超限。</p>
+<p>红利低波组于 2026 年 12 月 19 日登记。首期采用 11 月末的选股结果，两个模拟组合与原版指数在登记后首个交易日收盘从净值 1 同步起算，下一交易日开盘开始模拟建仓。组合按复权价格计收益，模拟买入费用为 0.13%，卖出为 0.18%。停牌或封住涨跌停时按成交方向限制交易。</p>
 <p>按登记后首个合格交易日收盘产生信号，延迟一个交易日模拟成交。累计净收益从初始净值 1 计算，超额为候选与基准累计净收益之差，单位为百分点。回撤从此前净值峰值计算，包含初始净值。补录天数按东京日期统计。</p>
 <p>组合开始日期不同，只比较同组表现。未入账、日期不齐或未通过核验的组合不展示收益。短期记录不足以判断长期效果。</p></details></footer>
 </main>
-<script id="paper-data" type="application/json">{"asOf":"2026-12-18","pairs":[{"group":"全 ETF 池","name":"最小方差","state":"ready","dates":["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000440476190475,0.9996931273557993,0.99513696460987,0.9956502510648986,0.9916028790268634],"daily":-0.004065054002353019,"total":-0.008397120973136607,"drawdown":-0.008440796795182393,"trades":4,"late":1},"candidate":{"nav":[1.0000440476190475,1.0005583691649533,0.9977513003867393,0.9984510711510491,0.996219204887781],"daily":-0.0022353286282673634,"total":-0.00378079511221896,"drawdown":-0.004336742773731084,"trades":4,"late":1}},{"group":"动态 ETF 池","name":"最小方差","state":"ready","dates":["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000440476190475,0.9986462254846535,0.9977843868466025,0.995525380208132,0.9988836539010597],"daily":0.0033733682331891224,"total":-0.0011163460989402907,"drawdown":-0.004518468383141516,"trades":4,"late":1},"candidate":{"nav":[1.0000440476190475,0.9981363611588627,0.9975042790208706,0.9951846736682909,0.9990587937986313],"daily":0.003892865548321023,"total":-0.0009412062013687272,"drawdown":-0.00485915991633179,"trades":4,"late":1}},{"group":"收益组","name":"40 日前低活跃度","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9938360048179156],"daily":-0.006206065791965809,"total":-0.006163995182084436,"drawdown":-0.006206065791965809,"trades":4,"late":0}},{"group":"收益组","name":"低份额增速","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9940891207413356],"daily":-0.005952960583332945,"total":-0.005910879258664403,"drawdown":-0.005952960583332945,"trades":4,"late":0}},{"group":"收益组","name":"60 日前低拥挤度","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9953484452388827],"daily":-0.004693689394932865,"total":-0.004651554761117338,"drawdown":-0.004693689394932865,"trades":4,"late":0}},{"group":"风险组","name":"滞后 10 日的低 20 日净值波动","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9953484452386994],"daily":-0.004693689395116163,"total":-0.004651554761300636,"drawdown":-0.004693689395116163,"trades":4,"late":0}},{"group":"风险组","name":"活跃度与拥挤度组合","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0}},{"group":"风险组","name":"低 60 日净值波动","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9953484452386994],"daily":-0.004693689395116163,"total":-0.004651554761300636,"drawdown":-0.004693689395116163,"trades":4,"late":0}},{"group":"滚动组","name":"低溢价","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9909099135924989],"daily":-0.009132033151430963,"total":-0.009090086407501086,"drawdown":-0.009132033151430963,"trades":4,"late":0}},{"group":"全池增强","name":"最小方差＋低拥挤度","state":"ready","dates":["2026-12-18"],"baseline":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"candidate":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"enhanced":true},{"group":"全池增强","name":"年度自动挖因子","state":"ready","dates":["2026-12-18"],"baseline":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"candidate":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"enhanced":true},{"group":"全池增强","name":"低溢价＋低拥挤度","state":"ready","dates":["2026-12-18"],"baseline":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"candidate":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"enhanced":true},{"group":"动态池增强","name":"年度因子三选一","state":"ready","dates":["2026-12-18"],"baseline":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"candidate":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"enhanced":true},{"group":"红利低波","name":"四项等权前 40%","dividend":true,"state":"waiting","start":"2026-12-21"}]}</script>
+<script id="paper-data" type="application/json">{"asOf":"2026-12-18","pairs":[{"group":"全 ETF 池","name":"最小方差","state":"ready","dates":["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000440476190475,0.9996931273557993,0.99513696460987,0.9956502510648986,0.9916028790268634],"daily":-0.004065054002353019,"total":-0.008397120973136607,"drawdown":-0.008440796795182393,"trades":4,"late":1},"candidate":{"nav":[1.0000440476190475,1.0005583691649533,0.9977513003867393,0.9984510711510491,0.996219204887781],"daily":-0.0022353286282673634,"total":-0.00378079511221896,"drawdown":-0.004336742773731084,"trades":4,"late":1}},{"group":"动态 ETF 池","name":"最小方差","state":"ready","dates":["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000440476190475,0.9986462254846535,0.9977843868466025,0.995525380208132,0.9988836539010597],"daily":0.0033733682331891224,"total":-0.0011163460989402907,"drawdown":-0.004518468383141516,"trades":4,"late":1},"candidate":{"nav":[1.0000440476190475,0.9981363611588627,0.9975042790208706,0.9951846736682909,0.9990587937986313],"daily":0.003892865548321023,"total":-0.0009412062013687272,"drawdown":-0.00485915991633179,"trades":4,"late":1}},{"group":"收益组","name":"40 日前低活跃度","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9938360048179156],"daily":-0.006206065791965809,"total":-0.006163995182084436,"drawdown":-0.006206065791965809,"trades":4,"late":0}},{"group":"收益组","name":"低份额增速","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9940891207413356],"daily":-0.005952960583332945,"total":-0.005910879258664403,"drawdown":-0.005952960583332945,"trades":4,"late":0}},{"group":"收益组","name":"60 日前低拥挤度","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9953484452388827],"daily":-0.004693689394932865,"total":-0.004651554761117338,"drawdown":-0.004693689394932865,"trades":4,"late":0}},{"group":"风险组","name":"滞后 10 日的低 20 日净值波动","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9953484452386994],"daily":-0.004693689395116163,"total":-0.004651554761300636,"drawdown":-0.004693689395116163,"trades":4,"late":0}},{"group":"风险组","name":"活跃度与拥挤度组合","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0}},{"group":"风险组","name":"低 60 日净值波动","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9953484452386994],"daily":-0.004693689395116163,"total":-0.004651554761300636,"drawdown":-0.004693689395116163,"trades":4,"late":0}},{"group":"滚动组","name":"低溢价","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9909099135924989],"daily":-0.009132033151430963,"total":-0.009090086407501086,"drawdown":-0.009132033151430963,"trades":4,"late":0}},{"group":"全池增强","name":"最小方差＋低拥挤度","state":"ready","dates":["2026-12-18"],"baseline":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"candidate":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"enhanced":true},{"group":"全池增强","name":"年度自动挖因子","state":"ready","dates":["2026-12-18"],"baseline":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"candidate":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"enhanced":true},{"group":"全池增强","name":"低溢价＋低拥挤度","state":"ready","dates":["2026-12-18"],"baseline":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"candidate":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"enhanced":true},{"group":"动态池增强","name":"年度因子三选一","state":"ready","dates":["2026-12-18"],"baseline":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"candidate":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"enhanced":true},{"group":"红利低波","name":"四项等权前 40%","dividend":true,"state":"waiting","start":"2026-12-21"},{"group":"红利低波","name":"银行 28% 缓冲版","dividend":true,"buffered":true,"state":"waiting","start":"2026-12-21"}]}</script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
 const {pairs,asOf}=JSON.parse($("paper-data").textContent);
 const modes=["全部","跟踪中","待开始","待核对","增强组","红利低波"], states=["all","ready","waiting","unavailable","enhanced","dividend"];
 const matches=(p,i)=>i===0 || (i>=4?p[states[i]]===true:p.state===states[i]);
+const dividendPartner=p=>p.dividend&&pairs.find(x=>x.dividend&&!!x.buffered!==!!p.buffered&&x.state===p.state);
+const shortName=p=>p.buffered?"28% 缓冲版":"四项等权";
 const count = state => pairs.filter(x=>x.state===state).length;
 let selected=Math.max(0,pairs.findIndex(x=>x.state==="ready")), mode=0,filter=0;
 const fmt=(v,n=2)=> (v>=.5*10**(-n-2)?"+":"")+(Math.abs(v)<.5*10**(-n-2)?0:v*100).toFixed(n);
@@ -163,8 +175,10 @@ buttons.forEach((btn,i)=>{
     filter=i;
     buttons.forEach((b,j)=>attr(b,i===j));
     if(!matches(pairs[selected],i))selected=pairs.findIndex(p=>matches(p,i));
-    if(i>=4 || ["#enhanced","#dividend"].includes(location.hash))
-      history.replaceState(null,"",location.pathname+location.search+(i>=4?"#"+states[i]:""));
+    if(i>=4 || ["#enhanced","#dividend","#guard28"].includes(location.hash)){
+      const tag=i===5&&pairs[selected].buffered?"#guard28":i>=4?"#"+states[i]:"";
+      history.replaceState(null,"",location.pathname+location.search+tag);
+    }
     renderRows(); show();
   };
 });
@@ -195,7 +209,9 @@ function renderRows(){
       cell.textContent=p.state==="waiting"?"待开始　"+p.start+" 起首个交易日":"待核对　暂不展示收益";
     }
     tr.onclick=()=>{
-      selected=i;show();
+      selected=i;
+      if(filter===5)history.replaceState(null,"",location.pathname+location.search+(p.buffered?"#guard28":"#dividend"));
+      show();
       if($("focus").getBoundingClientRect().top<0)$("focus").scrollIntoView({block:"start"});
     };
     $("rows").append(tr);
@@ -209,23 +225,34 @@ function show(){
   const p=pairs[selected], ready=p.state==="ready";
   $("group").textContent=p.group;$("name").textContent=p.name;
   $("reference").hidden=!p.enhanced&&!p.dividend;
-  $("reference").textContent=p.dividend?"原版对照为中证红利低波动全收益指数（H20269），含分红再投资。":p.enhanced?"对照基准为同池、同期最小方差组合":"";
+  const peer=dividendPartner(p);
+  $("reference").textContent=p.dividend?
+    (p.buffered?"沿用四项等权前 40% 的选股。银行股目标上限 28%，收盘超限后最早次日开盘纠偏。":"与银行 28% 缓冲版使用相同的选股规则。")+
+    "原版对照为中证红利低波动全收益指数（H20269），含分红再投资。":p.enhanced?"对照基准为同池、同期最小方差组合":"";
   $("figures").hidden=$("graph").hidden=!ready;$("empty").hidden=ready;
   if(!ready){
     const waiting=p.state==="waiting";
     $("period").textContent=waiting?(p.dividend?"预计同步起算日 ":"最早信号日 ")+p.start:"数据核对中";
     $("state").textContent=waiting?"等待首次入账":"暂时无法比较";
-    $("reason").textContent=waiting?(p.dividend?"首个交易日收盘两边净值同为 1，下一交易日开盘开始模拟建仓。":"收盘生成信号，下一交易日开盘模拟成交。"):"候选与基准需在同一截止日完成核验后才能展示收益。";
+    $("reason").textContent=waiting?(p.dividend?"两个组合与原版指数将从净值 1 同步起算，下一交易日开盘开始模拟建仓。":"收盘生成信号，下一交易日开盘模拟成交。"):"候选与基准需在同一截止日完成核验后才能展示收益。";
     $("figures").replaceChildren(); $("plot").replaceChildren(); $("meta").replaceChildren();
+    plot.onpointermove=plot.onpointerdown=plot.onpointerleave=plot.onpointercancel=plot.onblur=plot.onkeydown=null;
     return;
   }
   const a=p.candidate,b=p.baseline,d=a.total-b.total;
   $("period").textContent=p.dates[0]+" 至 "+asOf+"　"+p.dates.length+" 个交易日";
   const stat=(label,v)=>'<div><span>'+label+'</span><b class="'+tone(v)+'">'+pct(v)+'</b></div>';
-  $("figures").innerHTML='<div class="delta sub">累计超额</div><div class="main-value '+tone(d)+'">'+fmt(d)+'<small>个百分点</small></div><div class="stats">'+
-    stat("组合累计",a.total)+stat(p.dividend?"原版累计":"基准累计",b.total)+stat("组合最大回撤",a.drawdown)+stat(p.dividend?"原版最大回撤":"基准最大回撤",b.drawdown)+'</div>';
+  const extra=peer?a.total-peer.candidate.total:0;
+  const headline=peer?"较原版红利低波累计超额":"累计超额";
+  const byPeer=peer?'<div class="comparison">较'+shortName(peer)+'<b class="'+tone(extra)+'">'+fmt(extra)+'</b> 个百分点</div>':"";
+  const metrics=peer?[[shortName(p),a],[shortName(peer),peer.candidate],["原版红利低波",b]]:
+    [["组合",a],[p.dividend?"原版":"基准",b]];
+  $("figures").innerHTML='<div class="delta sub">'+headline+'</div><div class="main-value '+tone(d)+'">'+fmt(d)+'<small>个百分点</small></div>'+byPeer+
+    '<div class="stats">'+(peer?metrics.map(([name,v])=>stat(name+"累计",v.total)+stat(name+"回撤",v.drawdown)).join(""):
+      metrics.map(([name,v])=>stat(name+"累计",v.total)).join("")+metrics.map(([name,v])=>stat(name+"最大回撤",v.drawdown)).join(""))+'</div>';
   $("meta").innerHTML=p.dividend?
-    "<span>组合当日 "+pct(a.daily)+"</span><span>原版当日 "+pct(b.daily)+"</span><span>组合模拟成交 "+a.trades+" 笔</span><span>跨日补录 "+a.late+" 天</span>":
+    metrics.map(([name,v])=>"<span>"+name+"当日 "+pct(v.daily)+"</span>").join("")+
+    "<span>所选组合成交 "+a.trades+" 笔</span><span>跨日补录 "+a.late+" 天</span>":
     "<span>组合当日 "+pct(a.daily)+"</span><span>基准当日 "+pct(b.daily)+"</span><span>模拟成交 "+a.trades+" / "+b.trades+" 笔</span><span>跨日补录 "+a.late+" / "+b.late+" 天</span>";
   draw();
 }
@@ -242,8 +269,12 @@ function draw(){
   const p=pairs[selected], w=plot.clientWidth, h=plot.clientHeight;
   if(!w||p.state!=="ready")return;
   const a=[1,...p.candidate.nav],b=[1,...p.baseline.nav],dates=["入账前",...p.dates];
-  const values=mode===0?[a.map(x=>x-1),b.map(x=>x-1)]:mode===1?[a.map((x,i)=>x-b[i])]:[drawdown(a),drawdown(b)];
-  const names=mode===1?["累计超额"]:p.dividend?["四项等权","原版红利低波"]:["候选组合","同组基准"];
+  const peer=dividendPartner(p);
+  const curves=peer?[a,[1,...peer.candidate.nav],b]:[a,b];
+  const values=mode===1?curves.slice(1).map(ref=>a.map((x,i)=>x-ref[i])):
+    curves.map(v=>mode===0?v.map(x=>x-1):drawdown(v));
+  const names=mode===1?(peer?["较"+shortName(peer),"较原版红利低波"]:["累计超额"]):
+    peer?[shortName(p),shortName(peer),"原版红利低波"]:p.dividend?[shortName(p),"原版红利低波"]:["候选组合","同组基准"];
   const legend=document.querySelector(".legend");
   legend.innerHTML=names.map(s=>"<span>"+s+"</span>").join("");
   plot.setAttribute("aria-label",graphModes[mode].textContent+"，左右方向键查看逐日数值");
@@ -267,10 +298,10 @@ function draw(){
     const day=i?(dates[1].slice(0,4)===asOf.slice(0,4)?dates[i].slice(5):dates[i]):dates[0];
     svg+='<text x="'+X(i)+'" y="'+(h-6)+'" text-anchor="'+(j===ticks?"end":j?"middle":"start")+'">'+day+'</text>';
   }
-  const colors=["var(--line)","var(--bench)"];
+  const colors=["var(--line)","var(--bench)","var(--warn)"];
   values.forEach((line,k)=>{
     const path=line.map((v,i)=>(i?"L":"M")+X(i)+","+Y(v)).join("");
-    svg+='<path d="'+path+'" fill="none" stroke="'+colors[k]+'" stroke-width="'+(k?2.3:2.9)+'" stroke-dasharray="'+(k?"7 5":"none")+'" stroke-linejoin="round"/>';
+    svg+='<path d="'+path+'" fill="none" stroke="'+colors[k]+'" stroke-width="'+(k?2.3:2.9)+'" stroke-dasharray="'+(k===2?"2 4":k?"7 5":"none")+'" stroke-linejoin="round"/>';
     line.forEach((v,i)=>{
       if(n<=15||i===n)svg+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4.1" stroke="'+colors[k]+'" stroke-width="2.5" fill="var(--surface)"/>';
     });
@@ -290,14 +321,20 @@ function draw(){
   }
   function hide(){$("tip").hidden=true;$("guide").setAttribute("visibility","hidden")}
   plot.onpointermove=plot.onpointerdown=e=>inspect(Math.round((e.clientX-plot.getBoundingClientRect().left-left)*n/(right-left)));
-  plot.onpointerleave=plot.onblur=hide;
+  plot.onpointerleave=e=>{if(e.pointerType!=="touch")hide()};
+  plot.onpointercancel=plot.onblur=hide;
   plot.onkeydown=e=>{
     if(e.key==="Escape")hide();
     if(["ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();inspect(current+(e.key==="ArrowRight"?1:-1))}
   };
 }
 function applyHash(){
-  const i=states.indexOf(location.hash.slice(1));
+  const guard=location.hash==="#guard28";
+  if(guard||location.hash==="#dividend"){
+    const found=pairs.findIndex(x=>x.dividend&&!!x.buffered===guard);
+    if(found>=0)selected=found;
+  }
+  const i=guard?5:states.indexOf(location.hash.slice(1));
   if(i>=4&&!buttons[i].hidden)buttons[i].click();
   else if(filter>=4)buttons[0].click();
   else {renderRows();show()}
