@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模拟跟踪 · 量化策略日报 · 2026-12-18</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123f45'/%3E%3Cpath d='M5 24L12 17L18 20L27 7' fill='none' stroke='%237ee8c4' stroke-width='3'/%3E%3C/svg%3E">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("quant-theme") || "light" } catch {}
+</script>
+<style>
+:root{color-scheme:light;--bg:#f1f5f6;--surface:#fff;--ink:#122f39;--muted:#536d79;--grid:#dbe5e8;--track:#eef4f6;--accent:#006b64;--wash:#e4f4f0;--line:#007883;--bench:#7478a5;--up:#bd3545;--down:#007952;--warn:#99530e}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1a20;--surface:#15262e;--ink:#eff9fb;--muted:#adc2cd;--grid:#334953;--track:#213841;--accent:#70d8c1;--wash:#1a403f;--line:#55d5df;--bench:#b1b3eb;--up:#ff929b;--down:#68ddb2;--warn:#f5c16e}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:1rem/1.55 "Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+[hidden]{display:none!important}
+header{background:var(--surface);border-bottom:1px solid var(--grid)}
+.bar,.logo,nav,.tools,.intro,.between,.legend,.switch,.filters,.tools button{display:flex;align-items:center}
+.bar{max-width:1920px;margin:auto;gap:clamp(24px,4vw,72px);padding:0 clamp(14px,1.85vw,34px)}
+.logo{gap:11px;font-size:1.18rem;font-weight:680;min-height:64px;white-space:nowrap}
+nav{align-self:stretch;gap:28px}
+nav a{height:100%;display:flex;align-items:center;border-bottom:3px solid transparent;color:var(--muted);padding:3px 1px 0;font-size:.94rem;font-weight:600}
+nav a[aria-current],nav a:hover{color:var(--accent);border-color:var(--accent)}
+.tools{gap:14px;margin-left:auto;color:var(--muted);font-size:.875rem;font-weight:600}
+.tools button{width:34px;height:34px;justify-content:center;border:1px solid var(--grid);border-radius:8px}
+.tools button:hover,.switch button:hover,.filters button:hover{color:var(--accent);background:var(--wash)}
+.sun,[data-theme=dark] .moon{display:none}
+[data-theme=dark] .sun{display:block}
+main{width:min(1312px,94%);margin:0 auto 52px}
+h1,h2,p{margin:0}
+.intro,.between{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.intro{margin:30px 0 20px}
+h1{font-size:1.65rem;line-height:1.32;letter-spacing:.01em}
+h2{font-size:1.12rem;line-height:1.45}
+.intro p,.note,.sub,.legend,footer,.meta,.empty p{color:var(--muted);font-size:.9rem}
+.intro p{margin-top:6px}
+#count{font-size:.92rem;color:var(--muted)}
+#count strong{color:var(--ink);font-size:1.125rem}
+.panel{border:1px solid var(--grid);border-radius:14px;background:var(--surface);overflow:hidden}
+.focus{display:grid;grid-template-columns:minmax(325px,32%) 1fr}
+.figures{padding:24px 26px;border-right:1px solid var(--grid)}
+.tag{display:inline-flex;background:var(--wash);color:var(--accent);font-size:.875rem;font-weight:600;border-radius:5px;padding:3px 9px}
+.figures h2{margin:10px 0 3px;font-size:1.3rem}
+.main-value{font-size:clamp(2.1rem,3vw,2.75rem);font-weight:630;line-height:1.15;letter-spacing:-.025em;margin:5px 0 19px}
+.main-value small{font-size:.9rem;color:var(--muted);font-weight:500;letter-spacing:0;margin-left:6px}
+.delta{border-top:1px solid var(--grid);margin-top:18px;padding-top:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.stats span{display:block;color:var(--muted);font-size:.875rem}
+.stats b{font-weight:630;font-size:1.08rem}
+.up{color:var(--up)}.down{color:var(--down)}
+.graph{min-width:0;padding:21px 24px 16px;display:flex;flex-direction:column}
+.legend{gap:18px;flex-wrap:wrap}
+.legend span:before{content:"";display:inline-block;width:20px;border-top:3px solid var(--line);vertical-align:middle;margin-right:7px}
+.legend span:nth-child(2):before{border-top:3px dashed var(--bench)}
+.switch,.filters{background:var(--track);border-radius:8px;padding:3px;gap:3px}
+.filters{flex-wrap:wrap;max-width:100%}
+.filters button{white-space:nowrap}
+@media(max-width:480px){.tablehead .filters{width:100%}.tablehead .filters button{padding:7px 4px;flex:1}}
+.switch button,.filters button{font-size:.875rem;padding:5px 13px;color:var(--muted);border-radius:6px}
+.switch button[aria-pressed=true],.filters button[aria-pressed=true]{color:var(--accent);background:var(--surface);font-weight:650;box-shadow:0 1px 4px #10273815}
+#plot{position:relative;min-height:234px;flex:1;margin:12px 0 6px}
+#plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#plot text{font-family:inherit;fill:var(--muted);font-size:13px}
+#tip{position:absolute;z-index:1;pointer-events:none;padding:9px 13px;border:1px solid var(--grid);border-radius:7px;background:var(--surface);box-shadow:0 2px 12px #001e3018;line-height:1.75;font-size:.875rem;white-space:pre}
+#meta{display:flex;gap:6px 18px;flex-wrap:wrap;border-top:1px solid var(--grid);padding-top:10px;font-size:.85rem}
+#empty{min-height:260px;background:var(--surface);padding:35px;display:grid;place-content:center;text-align:center;gap:9px}
+#empty svg{margin:auto;color:var(--accent)}
+.overview{margin-top:22px}
+.tablehead{padding:18px 24px}
+.tablehead h2{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap}
+.tablehead .sub{font-weight:400}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.9375rem}
+th{font-weight:500;color:var(--muted);font-size:.875rem;background:var(--track)}
+th,td{padding:13px 18px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:24px}
+th:last-child,td:last-child{padding-right:24px}
+tbody tr{border-top:1px solid var(--grid);cursor:pointer}
+tbody tr:hover{background:var(--track)}
+tbody tr.selected{background:var(--wash);box-shadow:inset 4px 0 0 var(--accent)}
+td:first-child button{text-align:left;line-height:1.35;font-weight:600;white-space:normal;display:flex;align-items:center}
+td:first-child button:hover{text-decoration:underline;text-underline-offset:4px}
+td:first-child span{font-weight:400;color:var(--muted);font-size:.875rem;min-width:92px}
+td.wait{text-align:left;color:var(--muted);font-size:.9rem}
+#rows .unavailable{color:var(--warn)}
+.note{padding:14px 24px;border-top:1px solid var(--grid);font-size:.875rem}
+footer{margin:20px 2px;line-height:1.8}
+footer summary{cursor:pointer;color:var(--accent);font-weight:600}
+footer p{max-width:88ch;margin-top:6px}
+@media(max-width:1100px){th,td{padding:12px 9px}td:first-child span{min-width:82px}td:first-child button{max-width:270px}.graph{padding-inline:18px}}
+@media(max-width:950px){.bar{gap:18px}.tools time{display:none}nav{gap:16px}.figures{padding:20px}.focus{grid-template-columns:295px 1fr}.switch button{padding-inline:8px}.legend{gap:10px}thead{display:none}table,tbody{display:block}tbody tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:16px 20px;text-align:left}td,td:first-child,td:last-child{padding:0}td:first-child,td.wait{grid-column:1/-1}td:first-child button{max-width:none}td[data-label]:before{content:attr(data-label);display:block;font-size:.8125rem;color:var(--muted);margin-bottom:3px}}
+@media(max-width:760px){.bar{display:grid;grid-template-columns:1fr auto;gap:0}.logo{font-size:1.06rem;min-height:52px}.logo svg{width:28px}.tools{gap:7px}.tools time{display:block;font-size:.8125rem}nav{grid-row:2;grid-column:1/-1;justify-content:space-around;gap:3px}nav a{min-height:42px;font-size:.875rem;padding:4px 2px 8px}
+main{width:calc(100% - 28px)}.intro{margin:20px 0 14px;gap:7px}h1{font-size:1.35rem}#count strong{font-size:1rem}.focus{display:block}.figures{padding:16px;border:0;border-bottom:1px solid var(--grid)}.figures h2{font-size:1.12rem;display:inline;margin-left:9px}.figures .sub{margin-top:6px}.delta{border:none;padding:0;margin:13px 0 0}.main-value{font-size:2rem;margin:1px 0 13px}.stats{grid-template-columns:repeat(4,1fr);gap:5px}.stats b{font-size:.97rem}.stats span{font-size:.8125rem}.graph{padding:14px 16px}#plot{min-height:188px}#plot text{font-size:12px}.tablehead{padding:16px}.overview{margin-top:14px}.tablehead h2{gap:7px}tbody tr{padding:14px 16px;grid-template-columns:repeat(3,1fr);gap:8px}.note{padding:13px 16px}.meta,.note,.intro p,footer{font-size:.875rem}.legend{font-size:.8125rem}.legend span:before{width:13px;margin-right:4px}.switch{gap:0}.switch button{font-size:.8125rem;padding-inline:6px}}
+@media(max-width:395px){.stats{grid-template-columns:1fr 1fr;gap:8px}.figures .sub{font-size:.8125rem}.bar{padding:0 10px}.logo{gap:6px}.tools time{font-size:.75rem}.tablehead .sub{font-size:.8125rem}.filters button{padding-inline:9px}.graph .between{gap:7px}.graph{padding-inline:12px}td:first-child span{min-width:78px}}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<a class="logo" href="../"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#123f45"/><path d="M5 24L12 17L18 20L27 7" fill="none" stroke="#7ee8c4" stroke-width="3"/></svg>量化策略日报</a>
+<nav aria-label="视图"><a href="../">策略回放</a><a href="../#sentiment">情绪监控</a><a href="../#macro">宏观观察</a><a href="./" aria-current="page">模拟跟踪</a></nav>
+<div class="tools"><time>2026-12-18</time><button id="theme" aria-label="切换配色"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="moon" d="M20.6 14.1A9 9 0 1 1 9.9 3.4a8 8 0 0 0 10.7 10.7Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M18 18l1 1"/></g></svg></button></div>
+</div></header>
+<main>
+<div class="intro"><div><h1>模拟组合跟踪</h1><p>截至 2026-12-18 的前向模拟，收益已扣除模拟交易费用。仅供研究，未实际下单。</p></div><div id="count"></div></div>
+<section class="panel focus" id="focus" aria-label="组合与基准对比">
+<div class="figures" aria-live="polite">
+<span id="group" class="tag"></span><h2 id="name"></h2>
+<p id="period" class="sub"></p>
+<p id="reference" class="sub" hidden></p>
+<div id="figures"></div>
+</div>
+<div class="graph" id="graph">
+<div class="between"><div class="legend"><span>候选组合</span><span>同组基准</span></div><div class="switch" role="group" aria-label="图表指标"><button aria-pressed="true">累计收益</button><button aria-pressed="false">超额</button><button aria-pressed="false">回撤</button></div></div>
+<div id="plot" tabindex="0" role="img" aria-label="组合和基准的累计净收益，左右方向键查看逐日数值"></div>
+<div id="meta" class="meta"></div>
+</div>
+<div id="empty" class="empty" hidden><svg width="42" height="42" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 13h24M10 3v6m12-6v6m-12 11 4 4 8-8"/></svg><h2 id="state"></h2><p id="reason"></p></div>
+</section>
+<section class="panel overview">
+<div class="between tablehead"><h2>组合明细<span class="sub">选择组合查看上方对比图</span></h2>
+<div class="filters" role="group" aria-label="筛选组合"><button aria-pressed="true">全部</button><button aria-pressed="false">跟踪中</button><button aria-pressed="false">待开始</button><button aria-pressed="false" hidden>待核对</button><button aria-pressed="false" hidden>增强组</button></div></div>
+<table aria-label="模拟表现"><thead><tr><th>组别与候选组合</th><th>当日收益</th><th>累计净收益</th><th>基准累计</th><th>累计超额</th><th>最大回撤</th><th>入账天数</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="note" id="note"></div>
+</section>
+<footer><details><summary>模拟规则与计算口径</summary>
+<p>每个候选组合都与同组基准使用相同的投资范围、成交条件和入账日期。全 ETF 池与动态 ETF 池比较最小方差和原低波动策略。收益组、风险组和滚动组在原低波动策略中加入单项因子。</p>
+<p>全池增强和动态池增强各自对比同期最小方差基准。全池的低拥挤度和双因子组合采用固定规则。年度自动挖因子按收益目标逐年筛选，动态池每年从低溢价、低拥挤度、低活跃度中选择一项。两种年度规则只用上年末及以前的数据，没有候选达标时沿用基准，跨年保留仓位和净值。</p>
+<p>按登记后首个合格交易日收盘产生信号，延迟一个交易日模拟成交。累计净收益从初始净值 1 计算，超额为候选与基准累计净收益之差，单位为百分点。回撤从此前净值峰值计算，包含初始净值。补录天数按东京日期统计。</p>
+<p>组合开始日期不同，只比较同组表现。未入账、日期不齐或未通过核验的组合不展示收益。短期记录不足以判断长期效果。</p></details></footer>
+</main>
+<script id="paper-data" type="application/json">{"asOf":"2026-12-18","pairs":[{"group":"全 ETF 池","name":"最小方差","state":"ready","dates":["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000440476190475,0.9996931273557993,0.99513696460987,0.9956502510648986,0.9916028790268634],"daily":-0.004065054002353019,"total":-0.008397120973136607,"drawdown":-0.008440796795182393,"trades":4,"late":1},"candidate":{"nav":[1.0000440476190475,1.0005583691649533,0.9977513003867393,0.9984510711510491,0.996219204887781],"daily":-0.0022353286282673634,"total":-0.00378079511221896,"drawdown":-0.004336742773731084,"trades":4,"late":1}},{"group":"动态 ETF 池","name":"最小方差","state":"ready","dates":["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000440476190475,0.9986462254846535,0.9977843868466025,0.995525380208132,0.9988836539010597],"daily":0.0033733682331891224,"total":-0.0011163460989402907,"drawdown":-0.004518468383141516,"trades":4,"late":1},"candidate":{"nav":[1.0000440476190475,0.9981363611588627,0.9975042790208706,0.9951846736682909,0.9990587937986313],"daily":0.003892865548321023,"total":-0.0009412062013687272,"drawdown":-0.00485915991633179,"trades":4,"late":1}},{"group":"收益组","name":"40 日前低活跃度","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9938360048179156],"daily":-0.006206065791965809,"total":-0.006163995182084436,"drawdown":-0.006206065791965809,"trades":4,"late":0}},{"group":"收益组","name":"低份额增速","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9940891207413356],"daily":-0.005952960583332945,"total":-0.005910879258664403,"drawdown":-0.005952960583332945,"trades":4,"late":0}},{"group":"收益组","name":"60 日前低拥挤度","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9953484452388827],"daily":-0.004693689394932865,"total":-0.004651554761117338,"drawdown":-0.004693689394932865,"trades":4,"late":0}},{"group":"风险组","name":"滞后 10 日的低 20 日净值波动","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9953484452386994],"daily":-0.004693689395116163,"total":-0.004651554761300636,"drawdown":-0.004693689395116163,"trades":4,"late":0}},{"group":"风险组","name":"活跃度与拥挤度组合","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0}},{"group":"风险组","name":"低 60 日净值波动","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9953484452386994],"daily":-0.004693689395116163,"total":-0.004651554761300636,"drawdown":-0.004693689395116163,"trades":4,"late":0}},{"group":"滚动组","name":"低溢价","state":"ready","dates":["2026-12-17","2026-12-18"],"baseline":{"nav":[1.0000423333333333,0.9953440814288079],"daily":-0.004698053020280812,"total":-0.004655918571192075,"drawdown":-0.004698053020280812,"trades":4,"late":0},"candidate":{"nav":[1.0000423333333333,0.9909099135924989],"daily":-0.009132033151430963,"total":-0.009090086407501086,"drawdown":-0.009132033151430963,"trades":4,"late":0}},{"group":"全池增强","name":"最小方差＋低拥挤度","state":"ready","dates":["2026-12-18"],"baseline":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"candidate":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"enhanced":true},{"group":"全池增强","name":"年度自动挖因子","state":"ready","dates":["2026-12-18"],"baseline":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"candidate":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"enhanced":true},{"group":"全池增强","name":"低溢价＋低拥挤度","state":"ready","dates":["2026-12-18"],"baseline":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"candidate":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"enhanced":true},{"group":"动态池增强","name":"年度因子三选一","state":"ready","dates":["2026-12-18"],"baseline":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"candidate":{"nav":[1.0000414087301588],"daily":4.140873015878732e-05,"total":4.140873015878732e-05,"drawdown":0.0,"trades":0,"late":0},"enhanced":true}]}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {pairs,asOf}=JSON.parse($("paper-data").textContent);
+const modes=["全部","跟踪中","待开始","待核对","增强组"], states=["all","ready","waiting","unavailable","enhanced"];
+const matches=(p,i)=>i===0 || (states[i]==="enhanced"?p.enhanced===true:p.state===states[i]);
+const count = state => pairs.filter(x=>x.state===state).length;
+let selected=Math.max(0,pairs.findIndex(x=>x.state==="ready")), mode=0,filter=0;
+const fmt=(v,n=2)=> (v>=.5*10**(-n-2)?"+":"")+(Math.abs(v)<.5*10**(-n-2)?0:v*100).toFixed(n);
+const pct=v=>fmt(v)+"%", tone=v=>v>0.00005?"up":v<-.00005?"down":"";
+const attr=(el,flag)=>el.setAttribute("aria-pressed",String(flag));
+$("theme").onclick=()=>{
+  const root=document.documentElement, val=root.dataset.theme==="dark"?"light":"dark";
+  root.dataset.theme=val;
+  try{localStorage.setItem("quant-theme",val)}catch{}
+};
+$("count").innerHTML="<strong>"+pairs.length+"</strong> 个候选　<strong>"+new Set(pairs.map(p=>p.group)).size+"</strong> 个基准　<strong>"+count("ready")+"</strong> 组可比较";
+$("note").textContent="累计超额以百分点计。各组合从登记后开始独立记账，待开始的组合不计为零收益。";
+const buttons=Array.from(document.querySelectorAll(".filters button"));
+buttons.forEach((btn,i)=>{
+  const n=pairs.filter(p=>matches(p,i)).length;
+  btn.hidden=i>0&&!n;
+  btn.textContent=modes[i]+" "+n;
+  btn.onclick=()=>{
+    filter=i;
+    buttons.forEach((b,j)=>attr(b,i===j));
+    if(!matches(pairs[selected],i))selected=pairs.findIndex(p=>matches(p,i));
+    if(states[i]==="enhanced" || location.hash==="#enhanced")
+      history.replaceState(null,"",location.pathname+location.search+(states[i]==="enhanced"?"#enhanced":""));
+    renderRows(); show();
+  };
+});
+function renderRows(){
+  const labels=Array.from(document.querySelectorAll("thead th"),th=>th.textContent);
+  $("rows").replaceChildren();
+  pairs.forEach((p,i)=>{
+    if(!matches(p,filter))return;
+    const tr=document.createElement("tr");
+    tr.dataset.index=i;
+    const btn=document.createElement("button");
+    const group=document.createElement("span");
+    group.textContent=p.group;
+    btn.append(group,document.createTextNode(p.name));
+    btn.setAttribute("aria-controls","focus");
+    tr.insertCell().append(btn);
+    if(p.state==="ready"){
+      const a=p.candidate,b=p.baseline;
+      [a.daily,a.total,b.total,a.total-b.total,a.drawdown,p.dates.length].forEach((v,k)=>{
+        const cell=tr.insertCell();
+        cell.dataset.label=labels[k+1];
+        cell.textContent=k===5?v:k===3?fmt(v):pct(v);
+        if(k<5)cell.className=tone(v);
+      });
+    }else{
+      const cell=tr.insertCell();
+      cell.colSpan=6;cell.className="wait "+p.state;
+      cell.textContent=p.state==="waiting"?"待开始　"+p.start+" 起首个交易日":"待核对　暂不展示收益";
+    }
+    tr.onclick=()=>{
+      selected=i;show();
+      if($("focus").getBoundingClientRect().top<0)$("focus").scrollIntoView({block:"start"});
+    };
+    $("rows").append(tr);
+  });
+}
+function show(){
+  document.querySelectorAll("#rows tr").forEach(tr=>{
+    const hit=Number(tr.dataset.index)===selected;
+    tr.classList.toggle("selected",hit);attr(tr.querySelector("button"),hit);
+  });
+  const p=pairs[selected], ready=p.state==="ready";
+  $("group").textContent=p.group;$("name").textContent=p.name;
+  $("reference").hidden=!p.enhanced;
+  $("reference").textContent=p.enhanced?"对照基准为同池、同期最小方差组合":"";
+  $("figures").hidden=$("graph").hidden=!ready;$("empty").hidden=ready;
+  if(!ready){
+    const waiting=p.state==="waiting";
+    $("period").textContent=waiting?"最早信号日 "+p.start:"数据核对中";
+    $("state").textContent=waiting?"等待首次入账":"暂时无法比较";
+    $("reason").textContent=waiting?"收盘生成信号，下一交易日开盘模拟成交。":"候选与基准需在同一截止日完成核验后才能展示收益。";
+    return;
+  }
+  const a=p.candidate,b=p.baseline,d=a.total-b.total;
+  $("period").textContent=p.dates[0]+" 至 "+asOf+"　"+p.dates.length+" 个交易日";
+  const stat=(label,v)=>'<div><span>'+label+'</span><b class="'+tone(v)+'">'+pct(v)+'</b></div>';
+  $("figures").innerHTML='<div class="delta sub">累计超额</div><div class="main-value '+tone(d)+'">'+fmt(d)+'<small>个百分点</small></div><div class="stats">'+
+    stat("组合累计",a.total)+stat("基准累计",b.total)+stat("组合最大回撤",a.drawdown)+stat("基准最大回撤",b.drawdown)+'</div>';
+  $("meta").innerHTML="<span>组合当日 "+pct(a.daily)+"</span><span>基准当日 "+pct(b.daily)+"</span><span>模拟成交 "+a.trades+" / "+b.trades+" 笔</span><span>跨日补录 "+a.late+" / "+b.late+" 天</span>";
+  draw();
+}
+const graphModes=Array.from(document.querySelectorAll(".switch button"));
+graphModes.forEach((button,k)=>button.onclick=()=>{
+  mode=k;graphModes.forEach((b,i)=>attr(b,k===i));draw();
+});
+function drawdown(series){
+  let high=1;
+  return series.map(v=>{high=Math.max(v,high);return v/high-1});
+}
+const plot=$("plot");
+function draw(){
+  const p=pairs[selected], w=plot.clientWidth, h=plot.clientHeight;
+  if(!w||p.state!=="ready")return;
+  const a=[1,...p.candidate.nav],b=[1,...p.baseline.nav],dates=["入账前",...p.dates];
+  const values=mode===0?[a.map(x=>x-1),b.map(x=>x-1)]:mode===1?[a.map((x,i)=>x-b[i])]:[drawdown(a),drawdown(b)];
+  const names=mode===1?["累计超额"]:["候选组合","同组基准"];
+  const legend=document.querySelector(".legend");
+  legend.innerHTML=names.map(s=>"<span>"+s+"</span>").join("");
+  plot.setAttribute("aria-label",graphModes[mode].textContent+"，左右方向键查看逐日数值");
+  const floor=Math.min(0,...values.flat()),ceiling=Math.max(0,...values.flat());
+  const raw=Math.max(ceiling-floor,.0001)/4, power=10**Math.floor(Math.log10(raw));
+  const step=[1,2,2.5,5,10].find(u=>u*power>=raw)*power;
+  const bottom=Math.floor(floor/step), top=Math.max(bottom+1,Math.ceil(ceiling/step));
+  const dec=Math.max(2,Math.min(5,Math.ceil(-Math.log10(step*100))+(step===power*2.5?1:0)));
+  const field=v=> (Math.abs(v)<1e-12?0:v*100).toFixed(dec)+(mode===1?"":"%");
+  const left= Math.max(58,Math.max(field(bottom*step).length,field(top*step).length)*7.8+12);
+  const right=w-(w<450?20:28),y0=14,y1=h-30,n=dates.length-1;
+  const X=i=>left+(right-left)*i/n,Y=v=>y0+(top-v/step)*(y1-y0)/(top-bottom);
+  let svg='<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'">';
+  for(let i=bottom;i<=top;i++){
+    const y=Y(i*step);
+    svg+='<line x1="'+left+'" x2="'+right+'" y1="'+y+'" y2="'+y+'" stroke="'+(i?"var(--grid)":"var(--muted)")+'" stroke-opacity="'+(i?1:.6)+'"/><text text-anchor="end" x="'+(left-9)+'" y="'+(y+4)+'">'+field(i*step)+'</text>';
+  }
+  const ticks=Math.min(n,Math.max(1,Math.floor((right-left)/80)));
+  for(let j=0;j<=ticks;j++){
+    const i=Math.round(n*j/ticks);
+    const day=i?(dates[1].slice(0,4)===asOf.slice(0,4)?dates[i].slice(5):dates[i]):dates[0];
+    svg+='<text x="'+X(i)+'" y="'+(h-6)+'" text-anchor="'+(j===ticks?"end":j?"middle":"start")+'">'+day+'</text>';
+  }
+  const colors=["var(--line)","var(--bench)"];
+  values.forEach((line,k)=>{
+    const path=line.map((v,i)=>(i?"L":"M")+X(i)+","+Y(v)).join("");
+    svg+='<path d="'+path+'" fill="none" stroke="'+colors[k]+'" stroke-width="'+(k?2.3:2.9)+'" stroke-dasharray="'+(k?"7 5":"none")+'" stroke-linejoin="round"/>';
+    line.forEach((v,i)=>{
+      if(n<=15||i===n)svg+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4.1" stroke="'+colors[k]+'" stroke-width="2.5" fill="var(--surface)"/>';
+    });
+  });
+  svg+='<g id="guide" visibility="hidden"><path stroke="var(--muted)" stroke-dasharray="3 4" d="M0 '+y0+'V'+y1+'"/></g></svg>';
+  plot.innerHTML=svg+'<div id="tip" hidden></div>';
+  let current=n;
+  function inspect(i){
+    current=Math.min(n,Math.max(0,i));
+    const x=X(current),tip=$("tip");
+    $("guide").setAttribute("visibility","visible");
+    $("guide").setAttribute("transform","translate("+x+",0)");
+    tip.textContent=[dates[current],...values.map((v,k)=>names[k]+"  "+fmt(v[current],Math.max(3,dec))+(mode===1?" 个百分点":"%"))].join("\n");
+    tip.hidden=false;
+    tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x+tip.offsetWidth+14>w?x-tip.offsetWidth-12:x+12))+"px";
+    tip.style.top="5px";
+  }
+  function hide(){$("tip").hidden=true;$("guide").setAttribute("visibility","hidden")}
+  plot.onpointermove=plot.onpointerdown=e=>inspect(Math.round((e.clientX-plot.getBoundingClientRect().left-left)*n/(right-left)));
+  plot.onpointerleave=plot.onblur=hide;
+  plot.onkeydown=e=>{
+    if(e.key==="Escape")hide();
+    if(["ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();inspect(current+(e.key==="ArrowRight"?1:-1))}
+  };
+}
+if(location.hash==="#enhanced" && pairs.some(p=>p.enhanced))buttons[states.indexOf("enhanced")].click();
+else {renderRows();show()}
+new ResizeObserver(()=>draw()).observe(plot);
+</script>
+</body></html>
